@@ -1,441 +1,80 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <title>请选择下载地址</title>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <link rel="shortcut icon" type="img" href="img/logo.ico">
-<style type="text/css">
-@font-face {
-    font-family: 'Roboto';
-    font-weight: normal;
-    font-style: normal;
-    src: local('Roboto'), local('Roboto-Regular'), url('template/fonts/Roboto-Regular.woff') format('woff');
-}
-@font-face {
-    font-family: 'Roboto';
-    font-weight: bold;
-    font-style: normal;
-    src: url('template/fonts/Roboto-Bold.woff') format('woff');
-    src: local('Roboto Bold'), local('Roboto-Bold'), url('template/fonts/Roboto-Bold.woff') format('woff');
-}
-@font-face {
-    font-family: 'Oswald';
-    font-weight: normal;
-    font-style: normal;
-    src: url('template/fonts/Oswald-Regular.woff') format('woff');
-}
-@font-face {
-    font-family: 'Oswald';
-    font-weight: bold;
-    font-style: normal;
-    src: url('template/fonts/Oswald-Medium.woff') format('woff');
-}
-
-/* ========== 默认浅色模式 ========== */
-body {
-    font-family:'Roboto', arial, helvetica, sans-serif;
-    font-weight: normal;
-    font-style: normal;
-    font-size: medium;
-    background: url('images/snow64b.gif'), #f0f0f0;
-    background-repeat: repeat;
-    color:#000000;
-}
-A {
-    color: #5168CF;
-    text-decoration: none;
-}
-h2 {
-    margin-bottom: 0.3em
-}
-.tableRoot {
-    margin: 0 auto;
-    min-width: 850px;
-    background-color: #ffffff;
-    box-shadow: 0px 0px 20px #cccccc;
-    border: 0px solid #808080;
-    border-spacing:0;
-}
-.content {
-    padding: 18px;
-    padding-top: 10px;
-    text-align: left;
-    text-indent: 0px;
-    margin: 10px;
-}
-.header {
-    background-color: #313E7C;
-    padding-bottom: 0.32em;
-}
-.headerTitle {
-    font-family:'Oswald', arial, helvetica, sans-serif;
-    font-size:300%;
-    font-weight:bold;
-    padding-left: 20px;
-    padding-right: 40px;
-    line-height: 1.3em;
-}
-.headerTitle A {
-    color: #F0F3FF;
-    text-decoration: none;
-}
-.headerNav {
-    text-align: left;
-    background-color: #313E7C;
-    border-width: 0px;
-    margin-left: 0px
-}
-.headerNav A {
-    color: #F0F3FF;
-    text-decoration: none;
-    padding-left: 1em;
-    padding-right: 1em;
-    padding-top: 0.3em;
-    padding-bottom: 0.3em;
-}
-.headerNav A:hover {
-    background-color: #6974A3;
-    transition: .25s;
-    text-decoration: none;
-}
-.footer {
-    font-size:small;
-    text-align: right;
-    background-color: #313E7C;
-    padding-left: 0.3em;
-    padding-right: 0.3em;
-    padding-top: 0.5em;
-    padding-bottom: 0.5em;
-}
-.footerIcon IMG {
-    margin-bottom: -0.3em;
-    margin-right: 0.7em;
-    width: 1.2em;
-    height: 1.2em;
-}
-.footerText A {
-    text-decoration: none;
-    padding-left: 0.7em;
-    padding-right: 0.7em;
-    padding-top: 0.2em;
-    padding-bottom: 0.2em;
-    color: #F0F3FF;
-}
-.footerText A:hover {
-    text-decoration: none;
-    background-color: #6974A3;
-    transition: .25s;
-    color: #F0F3FF;
-}
-.downloads {
-    width: 100%
-}
-.spoilerLink {
-    line-height: 200%;
-}
-.showAll {
-    text-align: center;
-    margin-top: 2em;
-}
-.downloadTable {
-    border-collapse: collapse;
-    width: auto;
-    line-height: 200%;
-}
-.downloadLine .colFile {
-    width: 270px;
-    padding-left: 10px;
-}
-.downloadLine .colDownload A,
-.downloadButton A {
-    width: 80px;
-    text-align: center;
-    padding-left: 1em;
-    padding-right: 1em;
-    padding-top: 0.2em;
-    padding-bottom: 0.2em;
-    border: 1px solid #5168CF;
-}
-.downloadLine .colMirror {
-    width: 100px;
-    text-align: center;
-}
-.downloadLine .colChangelog {
-    width: 110px;
-}
-.downloadLine .colForge {
-    width: 115px;
-}
-.downloadLine .colDate {
-    width: 80px;
-    text-align: right;
-    padding-right: 10px;
-}
-.downloadLinePreview {
-    background-color: #FFF6E3
-}
-.downloadLineMain:first-child {
-    background-color: #F0F3FF
-}
-.downloadLineMain:first-child .colDownload  A,
-.downloadButton A{
-    font-weight: normal;
-    color: white;
-    background-color: #313E7C;
-    border: 1px solid #313E7C;
-}
-.downloadLineMain:first-child .colDownload A:hover,
-.downloadButton A:hover{
-    background-color: #6974A3;
-    transition: .25s;
-}
-LI STRONG {
-    line-height: 200%;
-}
-.tableDownload {
-    margin: 0 auto;
-}
-.tableDonate TR {
-    height: 35px;
-}
-.scaleNearest {
-    image-rendering:optimizeSpeed;
-    image-rendering:-moz-crisp-edges;
-    image-rendering:-o-crisp-edges;
-    image-rendering:-webkit-optimize-contrast;
-    image-rendering:optimize-contrast;
-    -ms-interpolation-mode:nearest-neighbor;
-    image-rendering:pixelated;
-}
-.tableData {
-    border-collapse: collapse;
-}
-.tableData th {
-    color: #F0F3FF;
-    background-color: #313E7C;
-    font-weight: normal;
-}
-.tableData, .tableData th, .tableData td {
-    border: 0px solid black;
-}
-.tableData th, .tableData td {
-    padding-left:10px;
-    padding-right:10px;
-    padding-top:5px;
-    padding-bottom:5px;
-}
-.tableDataDis {
-    background-color: #DCDCDC
-}
-.tableDataIcon {
-    width: 1.5em;
-    height: 1.5em;
-}
-.tableDataCape {
-    max-height: 44px;
-}
-.tableDataCentered {
-    text-align: center;
-}
-.tableBanner {
-    width: 100%;
-    padding: 8px;
-}
-.tableBanner TR {
-    text-align: center;
-    margin: 0.3em;
-}
-.tableBanner TD {
-    padding-top: 1em;
-}
-.tableBanner IMG {
-    border: 1px solid #eeeeee;
-}
-.tableBanner TD * {
-    margin: 0.3em;
-}
-.tableBanners TR TD {
-    padding: 9px;
-    padding-right: 8px;
-}
-.tableBanners IMG {
-    border: 1px solid #eeeeee;
-}
-.bannerSelTable {
-    width: 100%;
-}
-.bannerSelUser {
-    text-align: right;
-}
-.bannerNav {
-    text-align: center;
-}
-.bannerNav * {
-    margin: 0.3em;
-}
-TD .tableDataEditable {
-    background-color: #FFF6E3;
-    border: 2px solid transparent;
-}
-input,
-select {
-    font-family:'Roboto', arial, helvetica, sans-serif;
-    font-weight: normal;
-    font-style: normal;
-    font-size: medium;
-    padding: 2px;
-}
-input[type=submit] {
-    padding-left: 1em;
-    padding-right: 1em;
-    padding-top: 0.2em;
-    padding-bottom: 0.2em;
-}
-input[type=checkbox] {
-    transform : scale(1.3);
-}
-
-/* ========== 全局深色模式（还原之前配色） ========== */
-@media (prefers-color-scheme: dark) {
-    body {
-        background: url('images/snow64b.gif'), #181824;
-        background-repeat: repeat;
-        color:#eeeeee;
-    }
-    A {
-        color: #7398e8;
-    }
-    .tableRoot {
-        background-color: #1e1e2f;
-        box-shadow: 0px 0px 20px #111111;
-    }
-    .downloadLinePreview {
-        background-color: #333344
-    }
-    .downloadLineMain:first-child {
-        background-color: #2c3254
-    }
-    .tableDataDis {
-        background-color: #444455
-    }
-    TD .tableDataEditable {
-        background-color: #333344;
-    }
-    .tableBanner IMG, .tableBanners IMG {
-        border-color: #444444;
-    }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script type="text/javascript">
-      function getCookie(cname)
-      {
-        var name = cname + "=";
-        var decodedCookie = decodeURIComponent(document.cookie);
-        var ca = decodedCookie.split(';');
-        for(var i = 0; i <ca.length; i++)
-        {
-          var c = ca[i];
-          while (c.charAt(0) == ' ')
-          {
-              c = c.substring(1);
-          }
-          if (c.indexOf(name) == 0)
-          {
-              return c.substring(name.length, c.length);
-          }
-        }
-        return "";
-      }
-      function setCookie (key, value, seconds)
-      {
-        var date = new Date();
-        date.setTime(date.getTime() + (seconds * 1000));
-        window.document.cookie = key + "=" + value + "; expires=" + date.toGMTString() + "; path=/";
-        return value;
-      }
-      function onDownload()
-      {
-        var ofAdPage = getCookie("ofAdPage");
-        if(ofAdPage.length > 0)
-          return;
-        setCookie("ofAdPage", "Test", 24 * 60 * 60);
-        setTimeout(function()
-        {
-          var poolid = 32047;
-          var subpoolid = 0;
-          var rnd = Math.round(Math.random() * 999999);
-          var url = "  " + poolid + "&subpoolid=" + subpoolid + "&rnd=" + rnd;
-          document.location = url;
-        }, 1000);
-      }
+/* 【IE 自动进入兼容模式】检测到 IE 浏览器就跳到 classic 目录下对应的兼容模式页面 */
+(function(){
+  var ua=navigator.userAgent||"";
+  var isIE=/MSIE\s\d+/i.test(ua)||/Trident\//i.test(ua)||(/*@cc_on!@*/false);
+  if(isIE){window.location.replace("../../classic/MODAND%20download/a/mpd10.html");}
+})();
 </script>
-
-<script async src="  "></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'UA-30620569-1');
-</script>
-
+<title>请选择下载地址 - 文档与资源</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/home.css">
 </head>
-
 <body>
-<table class="tableRoot">
-    <tr>
-        <td class="header">
-          <span class="headerTitle"></span>
-          <span class="headerNav">
-            <a href="DC-mp.html">返回</a>
-          </span>
-        </td>
-    </tr>
-    <tr>
-        <td class="content">
-<table class="tableDownload">
-      <tbody>
-        <tr>
-          <td>
-          &nbsp;&nbsp;&nbsp;
-          </td>
-          <td style="vertical-align:top;" >
-            <table border="0" cellpadding="8" cellspacing="1" >
-              <tbody>
-                <tr>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td  style="text-align: center; font-weight: bold;">
-                    <br>
-                    <span id="Download">
-                    <img src="img/download.png" style="vertical-align: middle">
-                    <a href='  ' onclick='onDownload()'>Modpack-TF请选择下载地址</a>
-<br>
-                    <br>
-                    <div class="downloadButton">
-                    <a href='https://1836859467.share.123865.com/123pan/R3fBTd-qwVGh' onclick='onDownload()'><img src="img/123d.png" style="vertical-align: middle">下载</a>
-</div>
-                    </span>
-                    <br>
-                    <br>
-                    <br>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-          <span style='font-size:small'>
-          注意！123网盘下载后会使用你帐号上的流量，未充会员每月只有有限流量。<br>请挑选较新版本下载来节省流量消耗！<br>
-          </span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </td>
-        </tr>
-      </tbody>
-</table>
-        </td>
-      </tr>
-</table>
+<div class="load-bar" id="loadBar"><i></i></div>
+
+<header class="site-head">
+  <div class="brand-bar">
+    <div class="brand-box">
+      <a class="brand" href="../../index.html" aria-label="MODAND 主页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">MODAND</span>
+      </a>
+      <span class="brand-badge">文档与资源</span>
+    </div>
+  </div>
+  <nav class="nav-bar" aria-label="主导航">
+    <ul class="nav">
+      <li><a href="../../index.html">主页</a></li>
+      <li><a href="../index.html">文档</a></li>
+      <li><a class="active" aria-current="page" href="../indexD.html">资源</a></li>
+      <li><a href="../../dock.html">更新日志</a></li>
+      <li class="has-sub">
+        <button type="button" class="sub-trigger" aria-expanded="false" aria-haspopup="true">
+          其他链接&amp;友情链接
+          <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="sub-menu">
+          <li><a href="https://nicrozoft.org" style="--d:.04s">Nicrozoft网站</a></li>
+          <li><a href="https://winbetauser.github.io" style="--d:.08s">Winbetauser网站</a></li>
+          <li><a href="https://rffff0.github.io/" style="--d:.12s">IVBX server</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="page-panel">
+    <div class="page-bg" aria-hidden="true"></div>
+    <div class="page-inner">
+      <h1 class="page-title">请选择下载地址</h1>
+      <p class="page-desc">选择下面的下载源获取 Modpack-TF。</p>
+      <div class="dl-card">
+        <div class="downloadButton">
+<a href='https://1836859467.share.123865.com/123pan/R3fBTd-qwVGh'><img src="img/123d.png" style="vertical-align: middle">下载</a>
+        </div>
+        <p class="dl-note">由于123网盘政策修改，不管是保存还是直接下载都会收费<br>建议耐心等待网盘链接的转移</p>
+        <a class="dl-back" href="../DC-mp.html">← 返回 Modpack-TF 下载列表</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="info-bar">
+  <div class="contact">
+    <span class="contact-t">联系我？</span>
+    <a class="contact-btn" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener">点击进入本人b站主页</a>
+  </div>
+  <a class="compat-entry" href="../../classic/MODAND%20download/a/mpd10.html" title="进入兼容模式（IE6 兼容、无动效）">
+    <span class="compat-q">不兼容？</span>
+    <span class="compat-goto">进入兼容模式</span>
+  </a>
+  <p class="info-text">版权 © 2024-2027 <a href="../../index.html">MODAND studio</a> Co. Ltd. 最终解释权归属MODAND &nbsp;网站框架由 <a href="https://z.ai" target="_blank" rel="noopener">智谱AI</a> 制作</p>
+</footer>
+<script src="../js/home.js"></script>
 </body>
 </html>

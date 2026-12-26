@@ -1,155 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MODAND网站正式开放！</title>
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="css/templatemo-style.css">
-    <link rel="shortcut icon" type="image/x-icon" href="img/logo.ico">
-<!--
-    
-TemplateMo 556 Catalog-Z模版链接
-
-https://templatemo.com/tm-556-catalog-z
-
--->
-    <style>
-        /* 全局过渡动画 */
-        html, body, .navbar, .tm-bg-gray, .tm-video-details{
-            transition: background-color 0.35s ease, color 0.35s ease !important;
-        }
-
-        /* ===================== 跟随系统主题 配色与全站统一 ===================== */
-        @media (prefers-color-scheme: dark) {
-            :root{
-                --body-bg:#181824;
-                --card-bg:#2c3254;
-                --text-normal:#eeeeee;
-                --text-primary:#7398e8;
-                --footer-bg:#121212;
-                --navbar-bg:#1e1e2f;
-            }
-
-            body{
-                background-color: var(--body-bg) !important;
-                color: var(--text-normal) !important;
-            }
-            .navbar{
-                background-color: var(--navbar-bg) !important;
-            }
-            .tm-bg-gray{
-                background-color: var(--card-bg) !important;
-            }
-            .tm-text-gray-dark{
-                color:#e0e0e0 !important;
-            }
-            .tm-text-gray{
-                color:#bbbbbb !important;
-            }
-            .tm-text-primary{
-                color:var(--text-primary) !important;
-            }
-            .tm-footer{
-                background-color: var(--footer-bg) !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="text/javascript">
+/* 【IE 自动进入兼容模式】检测到 IE 浏览器就跳到 classic 目录下对应的兼容模式页面 */
+(function(){
+  var ua=navigator.userAgent||"";
+  var isIE=/MSIE\s\d+/i.test(ua)||/Trident\//i.test(ua)||(/*@cc_on!@*/false);
+  if(isIE){window.location.replace("../classic/MODAND%20download/cpd1.html");}
+})();
+</script>
+<title>MODAND网站正式开放！ - 文档与资源</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-    <!-- Page Loader -->
-    <div id="loader-wrapper">
-        <div id="loader"></div>
-        <div class="loader-section section-left"></div>
-        <div class="loader-section section-right"></div>
+<div class="load-bar" id="loadBar"><i></i></div>
+
+<header class="site-head">
+  <div class="brand-bar">
+    <div class="brand-box">
+      <a class="brand" href="../index.html" aria-label="MODAND 主页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">MODAND</span>
+      </a>
+      <span class="brand-badge">文档与资源</span>
     </div>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">
-                <i class=""></i>
-            </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-1 active" aria-current="page" href="index.html">文档</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-link-2" href="indexD.html">资源</a>
-                    </li>
-                    <!-- 已移除主题切换按钮 -->
-                </ul>
-            </div>
+  </div>
+  <nav class="nav-bar" aria-label="主导航">
+    <ul class="nav">
+      <li><a href="../index.html">主页</a></li>
+      <li><a class="active" aria-current="page" href="index.html">文档</a></li>
+      <li><a href="indexD.html">资源</a></li>
+      <li><a href="../dock.html">更新日志</a></li>
+      <li class="has-sub">
+        <button type="button" class="sub-trigger" aria-expanded="false" aria-haspopup="true">
+          其他链接&amp;友情链接
+          <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="sub-menu">
+          <li><a href="https://nicrozoft.org" style="--d:.04s">Nicrozoft网站</a></li>
+          <li><a href="https://winbetauser.github.io" style="--d:.08s">Winbetauser网站</a></li>
+          <li><a href="https://rffff0.github.io/" style="--d:.12s">IVBX server</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="page-panel">
+    <div class="page-bg" aria-hidden="true"></div>
+    <div class="page-inner">
+      <h1 class="page-title">MODAND网站正式开放！</h1>
+      <div class="doc-layout">
+        <div class="doc-media"><img src="img/img-01-big.jpg" alt="MODAND网站正式开放！"></div>
+        <div class="doc-card">
+          <p>历经一年的筹备与试验，我很高兴的宣布MODAND web正式开放！！！也祝大家新年快乐，身体倍棒！！！</p>
+          <div class="doc-meta"><span>鸣谢：<b>Nicrozoft</b></span><span>上架时间：<b>2025-1-28</b></span></div>
+          <a class="doc-back" href="index.html">← 返回文档列表</a>
         </div>
-    </nav>
-
-    <div class="tm-hero d-flex justify-content-center align-items-center" data-parallax="scroll" data-image-src="img/hero.jpg">
+      </div>
     </div>
-
-    <div class="container-fluid tm-container-content tm-mt-60">
-        <div class="row mb-4">
-            <h2 class="col-12 tm-text-primary text-center">MODAND网站正式开放！</h2>
-        </div>
-        <div class="row tm-mb-90">            
-            <div class="col-xl-8 col-lg-7 col-md-6 col-sm-12">
-                <img src="img/img-01-big.jpg" alt="Image" class="img-fluid">
-            </div>
-            <div class="col-xl-4 col-lg-5 col-md-6 col-sm-12">
-                <div class="tm-bg-gray tm-video-details">
-                    <p class="mb-4">
-                        历经一年的筹备与试验，我很高兴的宣布MODAND web正式开放！！！也祝大家新年快乐，身体倍棒！！！
-                    </p>        
-                    <div class="mb-4 d-flex flex-wrap">
-                        <div class="mr-4 mb-2">
-                            <span class="tm-text-gray-dark">鸣谢</span><span class="tm-text-primary">Nicrozoft</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>            
-    </div> <!-- container-fluid, tm-container-content -->
-
-    <footer class="tm-bg-gray pt-5 pb-3 tm-text-gray tm-footer">
-        <div class="container-fluid tm-container-small">
-            <div class="row">
-                <div class="col-lg-6 col-md-12 col-12 px-5 mb-5">
-                    <h3 class="tm-text-primary mb-4 tm-footer-title">  </h3>
-                    <p>  </p>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6 col-12 px-5 mb-5">
-                    <h3 class="tm-text-primary mb-4 tm-footer-title">  </h3>
-                    <ul class="tm-footer-links pl-0">
-                        <li><a href="#">  </a></li>
-                        <li><a href="#">  </a></li>
-                        <li><a href="#">  </a></li>
-                        <li><a href="#">  </a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6 col-12 px-5 mb-5">
-                    <a href="#" class="tm-text-gray text-right d-block mb-2">  </a>
-                    <a href="#" class="tm-text-gray text-right d-block">  </a>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-8 col-md-7 col-12 px-5 mb-3">
-                    MODAND 2024-2026
-                </div>
-                <div class="col-lg-4 col-md-5 col-12 px-5 text-right">
-                    <a href="index.html" class="tm-text-gray" rel="sponsored" target="_parent">返回至文档与资源</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-    
-    <script src="js/plugins.js"></script>
-    <script>
-        $(window).on("load", function() {
-            $('body').addClass('loaded');
-        });
-        /* 删除全部手动切换主题JS代码 */
-    </script>
+  </section>
+</main>
+<footer class="info-bar">
+  <div class="contact">
+    <span class="contact-t">联系我？</span>
+    <a class="contact-btn" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener">点击进入本人b站主页</a>
+  </div>
+  <a class="compat-entry" href="../classic/MODAND%20download/cpd1.html" title="进入兼容模式（IE6 兼容、无动效）">
+    <span class="compat-q">不兼容？</span>
+    <span class="compat-goto">进入兼容模式</span>
+  </a>
+  <p class="info-text">版权 © 2024-2027 <a href="../index.html">MODAND studio</a> Co. Ltd. 最终解释权归属MODAND &nbsp;网站框架由 <a href="https://z.ai" target="_blank" rel="noopener">智谱AI</a> 制作</p>
+</footer>
+<script src="js/home.js"></script>
 </body>
 </html>

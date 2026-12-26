@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="templatemo">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>MODAND web</title>
+
+    <!-- 引入Open Sans（细字重 300 400 500） -->
+    <link rel="stylesheet" href="https://fonts.font.im/css?family=Open+Sans:300,400,500">
+    <!-- 在线FontAwesome图标CDN -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/templatemo-snapx-photography.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
+<!--
+TemplateMo576/MODAND web v2.0
+最新更新日期：20260801 12:00:22
+https://templatemo.com/tm-576-snapx-photography
+-->
+
+    <!-- =========【重点！自定义样式放在所有css后面】========= -->
+    <style>
+/* ==========全局字体设置【Open Sans 纤细字体】========== */
+html, body {
+    font-family: "Open Sans", sans-serif !important;
+    font-weight: 300 !important; /* 全局细体 */
+    transition: background 0.35s ease, color 0.35s ease;
+}
+h1,h2,h3,h4,h5,h6,.header-text h2{
+    font-family: "Open Sans", sans-serif !important;
+    font-weight: 400 !important; /*标题稍重一点，不发虚 */
+}
+
+/* ============= 统一顶栏、下拉菜单、页脚配色【深色默认】 ============= */
+.header-area {
+    background-color: #151a28 !important;
+}
+.header-area.header-sticky {
+    background-color: #151a28 !important;
+}
+.main-nav .nav > li > a {
+    color: #ffffff !important;
+    font-weight: 400;
+}
+/* 移除hover变色，鼠标悬浮文字保持原色 */
+.main-nav .nav > li > a:hover,
+.main-nav .nav > li > a.active {
+    color: #ffffff !important;
+}
+.sub-menu {
+    background-color: #151a28 !important;
+}
+.sub-menu li a {
+    color: #dddddd !important;
+    font-weight: 300;
+}
+/* 下拉菜单hover不改变文字颜色，仅保留背景变化 */
+.sub-menu li a:hover {
+    color: #dddddd !important;
+    background-color: #22293b !important;
+}
+footer {
+    background-color: #151a28 !important;
+    border-top:none !important; /*移除页脚横线*/
+}
+footer p {
+    color: #ccc !important;
+    font-weight:300;
+}
+/* 页脚链接固定颜色，hover不变色 */
+footer p a {
+    color: #ccc !important;
+}
+footer p a:hover {
+    color: #ccc !important;
+}
+
+/* ========== 取消强制大写 ========== */
+.section-heading h6,
+.section-heading h4,
+.main-nav .nav li a,
+.popular-item .top-content .right h4,
+.pricing-item h4,
+.thumb .content h4,
+.border-button a,
+.big-border-button a,
+.icon-button a,
+.header-text h2,
+.closed-item .down-content h4 {
+    text-transform: none !important;
+}
+
+/* ========== 修复首页横幅背景留白、铺满屏幕 ========== */
+.main-banner {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    width: 100% !important;
+    min-height: 60vh !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.main-banner .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+.main-banner .row {
+    margin:0 !important;
+}
+.main-banner .header-text {
+    padding: 20px 24px !important;
+    text-align:center !important;
+}
+.buttons {
+    margin-top: 25px;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+/* ======================【浅色模式样式】====================== */
+html.light-mode body{
+    background:#f7f8fa;
+}
+html.light-mode .header-area{
+    background-color:#ffffff !important;
+    box-shadow: 0 2px 10px #ddd;
+}
+html.light-mode .main-nav .nav > li > a{
+    color:#222 !important;
+}
+/* 浅色导航 hover 文字不变色 */
+html.light-mode .main-nav .nav > li > a:hover,
+html.light-mode .main-nav > li > a.active {
+    color:#222 !important;
+}
+html.light-mode .sub-menu{
+    background:#fff !important;
+}
+html.light-mode .sub-menu li a{
+    color:#333 !important;
+}
+html.light-mode .sub-menu li a:hover{
+    color:#333 !important;
+}
+html.light-mode footer{
+    background:#e9edf2 !important;
+}
+html.light-mode footer p{
+    color:#333 !important;
+}
+html.light-mode footer p a{
+    color:#333 !important;
+}
+html.light-mode footer p a:hover{
+    color:#333 !important;
+}
+html.light-mode .pricing-item{
+    background:#fff !important;
+}
+html.light-mode .section-heading h4,
+html.light-mode .pricing-item h4,
+html.light-mode .pricing-item li{
+    color:#222 !important;
+}
+    </style>
+
+</head>
+
+<body>
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo.png" alt="SnapX Photography Template">
+                    </a>
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                      <li><a href="index.html">主页</a></li>
+                        <li class="has-sub">
+                            <a href="javascript:void(0)">其他链接&amp;友情链接</a>
+                            <ul class="sub-menu">
+                                <li><a href="MODAND%20download/index.html">文档与资源</a></li>
+                                <li><a href="dock.html">更新日志</a></li>
+                                <li><a href="https://nicrozoft.org">Nicrozoft网站</a></li>
+                                <li><a href="https://winbetauser.github.io">Winbetauser网站</a></li>
+                                <li><a href="https://rffff0.github.io/">IVBX server</a></li>
+                            </ul>
+                        </li>
+                        <!-- 【已删除明暗切换按钮】 -->
+                    </ul>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+    </div>
+  </header>
+  <!-- ***** Main Banner Area Start ***** -->
+  <div class="main-banner">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+          <div class="header-text">
+            <h2>静下心来，用心享受</h2>
+            <p>欢迎访问MODAND web</p>
+            <div class="buttons">
+              <div class="big-border-button">
+                <a href="MODAND%20download/index.html">进入下载页面</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="pricing-plans">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="section-heading text-center">
+            <h6>关于我们</h6>
+            <h4>努力做好每件事 <em>喜欢一切美好的东西</em></h4>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="pricing-item">
+            <img src="assets/images/pricing-01.jpg" alt="">
+            <h4>MODAND studio</h4>
+            <ul class="first-plan">
+              <li>2022创立此组织（ZHEO）</li>
+              <li>2023改名为MODAND</li>
+              <li>它的含义是制作产品得融合兼并 不出问题且稳定<br>MODAND web的创建只是更方便整理并发布产品的非盈利网站</li>
+            </ul>
+
+            <div class="border-button">
+
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="pricing-item">
+            <img src="assets/images/pricing-02.jpg" alt="">
+            <h4>联系我？</h4>
+            <ul class="second-plan">
+            </ul>
+            <div class="border-button">
+              <a href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0">点击进入本人b站主页</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <p>版权 © 2024-2026 <a href="#">MODAND studio</a> Co. Ltd. 最终解释权归属MODAND 网站框架由 <a title="CSS Templates" rel="sponsored" href="https://templatemo.com/page/1" target="_blank">TemplateMo </a>提供</p>
+        </div>
+      </div>
+    </div>
+</footer>
+
+  <!-- Scripts -->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="assets/js/isotope.min.js"></script>
+  <script src="assets/js/owl-carousel.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/popup.js"></script>
+  <script src="assets/js/custom.js"></script>
+
+<!-- 跟随系统明暗模式JS（无按钮，自动检测） -->
+<script>
+const htmlRoot = document.documentElement;
+// 系统媒体查询监听
+const systemMedia = window.matchMedia('(prefers-color-scheme: light)');
+
+// 获取本地存储的用户偏好：light / dark / null（未手动设置）
+let userPref = localStorage.getItem('theme');
+
+// 应用主题函数
+function applyTheme(isLight) {
+    if(isLight){
+        htmlRoot.classList.add('light-mode');
+    }else{
+        htmlRoot.classList.remove('light-mode');
+    }
+}
+
+// 判断使用用户设置 还是跟随系统
+function refreshTheme(){
+    if(userPref === 'light'){
+        applyTheme(true);
+    }else if(userPref === 'dark'){
+        applyTheme(false);
+    }else{
+        // 无用户选择，跟随系统
+        applyTheme(systemMedia.matches);
+    }
+}
+
+// 初始加载执行
+refreshTheme();
+
+// 监听操作系统明暗切换（实时同步）
+systemMedia.addEventListener('change', ()=>{
+    // 只有用户没有手动设置主题时，才跟随系统变化
+    if(userPref === null){
+        refreshTheme();
+    }
+});
+</script>
+
+</body>
+</html>
