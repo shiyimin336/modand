@@ -331,7 +331,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
 /* =====================================================================
    ⑬ Logo 彩蛋动画：点击 Logo 10 次触发（兼容模式 compat.html 不含此动画）
    · egg-drop：掉下来 → 轻弹一下 → 回到原点
-   · egg-spin：回到原点后慢慢旋转两圈（8 秒）
    ===================================================================== */
 @keyframes egg-drop{
   0%{transform:translateY(0) rotate(0deg);animation-timing-function:cubic-bezier(.55,.05,.85,.45)}
@@ -341,12 +340,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
   72%{transform:translateY(66vh) rotate(14deg);animation-timing-function:cubic-bezier(.25,.8,.3,1)}
   100%{transform:translateY(0) rotate(0deg)}
 }
-@keyframes egg-spin{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(720deg)}
-}
 .brand-mark.egg-drop{animation:egg-drop 2.6s both}
-.brand-mark.egg-spin{animation:egg-spin 8s linear both}
 
 /* =====================================================================
    ⑭ 节日特色特效（主页/更新日志页使用；兼容模式 compat.html 不含这些样式）
@@ -842,7 +836,7 @@ document.documentElement.classList.add('js');
 
 /* =====================================================================
    脚本 ④：Logo 彩蛋 + 节日特色
-     · 连续点击 logo 10 次触发彩蛋：掉下来 → 轻弹回原点 → 慢慢旋转两圈
+     · 连续点击 logo 10 次触发彩蛋：掉下来 → 轻弹回原点（不旋转）
      · 音效：assets/audio/egg.mp3（用户提供的音效文件）
      · 春节特色（除夕起共 7 天 = 除夕 + 后面 6 天）：触发彩蛋后天上飘下红包 🧧
      · 冰雪模式（每年 12 月 1 日～次年 2 月 4 日）：触发两次彩蛋后缓缓飘雪 + 底部积雪
@@ -979,17 +973,13 @@ document.documentElement.classList.add('js');
   function trigger(){
     playing=true;
     try{audio.currentTime=0;var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(err){}
-    logo.classList.remove('egg-drop','egg-spin');
+    logo.classList.remove('egg-drop');
     void logo.offsetWidth;       /* 强制重排，让动画可以重复触发 */
     logo.classList.add('egg-drop');
     holidayAfterEgg();
     setTimeout(function(){
       logo.classList.remove('egg-drop');
-      logo.classList.add('egg-spin');
-      setTimeout(function(){
-        logo.classList.remove('egg-spin');
-        playing=false;
-      },8000);                   /* 与 CSS 的 egg-spin 8s 对应 */
+      playing=false;
     },2600);                     /* 与 CSS 的 egg-drop 2.6s 对应 */
   }
 })();

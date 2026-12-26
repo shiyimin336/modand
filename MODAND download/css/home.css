@@ -237,6 +237,72 @@ img{border:0;max-width:100%}
 .dl-back{display:inline-block;margin-top:12px;font-size:13px;color:#c4b2ff}
 .dl-back:hover{color:#fff;text-decoration:none}
 
+/* =====================================================================
+   ⑬ Logo 彩蛋动画：点击 Logo 10 次触发（不兼容模式 classic/ 不含此动画）
+   · egg-drop：掉下来 → 轻弹一下 → 回到原点
+   ===================================================================== */
+@keyframes egg-drop{
+  0%{transform:translateY(0) rotate(0deg);animation-timing-function:cubic-bezier(.55,.05,.85,.45)}
+  45%{transform:translateY(66vh) rotate(16deg);animation-timing-function:ease-out}
+  54%{transform:translateY(58vh) rotate(8deg);animation-timing-function:ease-in}
+  63%{transform:translateY(66vh) rotate(14deg)}
+  72%{transform:translateY(66vh) rotate(14deg);animation-timing-function:cubic-bezier(.25,.8,.3,1)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+.brand-mark.egg-drop{animation:egg-drop 2.6s both}
+
+/* =====================================================================
+   ⑭ 节日特色特效（所有现代页面使用；兼容模式 classic/ 不含这些样式）
+   · 春节（除夕 + 后面 6 天）：触发 Logo 彩蛋后，天上飘下红包 🧧
+   · 冰雪模式（每年 12 月 1 日～次年 2 月 4 日）：触发两次彩蛋后，缓缓飘雪 + 底部积雪
+     刷新页面后这些元素会随页面重新加载而消失，不会保存状态
+   ===================================================================== */
+.holiday-fx{position:fixed;inset:0;z-index:95;overflow:hidden;pointer-events:none}
+.hongbao{
+  position:absolute;top:-12vh;left:var(--x);font-size:var(--size);line-height:1;user-select:none;
+  animation:hongbao-fall var(--dur) linear var(--delay) both;
+}
+@keyframes hongbao-fall{
+  0%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}
+  8%{opacity:1}
+  100%{transform:translate3d(var(--drift),122vh,0) rotate(var(--spin));opacity:1}
+}
+.snowflake{
+  position:absolute;top:-6vh;left:var(--x);color:#fff;line-height:1;user-select:none;opacity:var(--op,.85);
+  text-shadow:0 0 6px rgba(255,255,255,.55);
+  animation:snow-fall var(--dur) linear var(--delay) infinite;
+}
+@keyframes snow-fall{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(var(--sway,20px),55vh,0) rotate(180deg)}
+  100%{transform:translate3d(0,112vh,0) rotate(360deg)}
+}
+.snow-pile{
+  position:fixed;left:0;right:0;bottom:0;height:26px;z-index:96;pointer-events:none;opacity:.95;
+  background:
+    radial-gradient(30px 18px at 25px 26px,#fff 96%,rgba(255,255,255,0) 100%),
+    radial-gradient(42px 22px at 105px 26px,#fff 96%,rgba(255,255,255,0) 100%),
+    radial-gradient(34px 17px at 190px 26px,#fff 96%,rgba(255,255,255,0) 100%),
+    radial-gradient(48px 23px at 285px 26px,#fff 96%,rgba(255,255,255,0) 100%),
+    linear-gradient(to top,#fff 0,#fff 12px,rgba(255,255,255,0) 12px);
+  background-repeat:repeat-x;
+  background-size:340px 26px;
+}
+
+/* 冰雪模式触发后，左边升起来的寒冰射手 GIF（刷新后随冰雪模式一起消失） */
+.snowpea{
+  position:fixed;left:26px;bottom:14px;width:100px;height:auto;z-index:97;pointer-events:none;
+  user-select:none;-webkit-user-select:none;
+  animation:snowpea-rise .9s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes snowpea-rise{
+  0%{transform:translateY(110%);opacity:0}
+  100%{transform:translateY(0);opacity:1}
+}
+@media (max-width:768px){
+  .snowpea{left:10px;bottom:8px;width:74px}
+}
+
 /* ---------- 底部信息栏（与主页一致） ---------- */
 .info-bar{
   background:var(--bar-bg);transition:background .35s ease;color:var(--muted);
