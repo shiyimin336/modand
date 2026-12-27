@@ -51,3 +51,22 @@ document.documentElement.classList.add('js');
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   li.querySelectorAll('.sub-menu a').forEach(function(a){a.addEventListener('click',close)});
 })();
+
+/* 详情页图片下载按钮：鼠标悬停由 CSS 显示；点击/触摸图片切换显示，点击别处收起 */
+(function(){
+  var medias=[].slice.call(document.querySelectorAll('.doc-media'));
+  if(!medias.length) return;
+  medias.forEach(function(w){
+    var img=w.querySelector('img');
+    if(!img) return;
+    img.addEventListener('click',function(e){
+      e.stopPropagation();
+      w.classList.toggle('show-dl');
+    });
+    var btn=w.querySelector('.img-dl');
+    if(btn) btn.addEventListener('click',function(e){e.stopPropagation();});
+  });
+  document.addEventListener('click',function(e){
+    medias.forEach(function(w){ if(!w.contains(e.target)) w.classList.remove('show-dl'); });
+  });
+})();

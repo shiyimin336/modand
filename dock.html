@@ -136,6 +136,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
   color:var(--bar-text)!important;font:inherit;font-weight:400;font-size:15px;position:relative;white-space:nowrap;
   transition:background .3s ease;
 }
+.nav-ico{width:14px;height:14px;flex:none;display:block;opacity:.9}
+.sub-menu a .nav-ico{width:12px;height:12px;display:inline-block;vertical-align:-2px;margin-right:6px;opacity:.85}
 .nav>li>a::after,.sub-trigger::after{  /* 悬停时从中间向两边展开的下划线 */
   content:"";position:absolute;left:22px;right:22px;bottom:9px;height:2px;background:currentColor;
   transform:scaleX(0);transform-origin:center;transition:transform .4s cubic-bezier(.22,1,.36,1);
@@ -433,9 +435,42 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
 @media (max-width:768px){
   .snowpea{left:10px;bottom:8px;width:74px}
 }
+
+/* 非节假日期间触发两次 Logo 彩蛋：左边向日葵 + 豌豆射手，右边僵尸（豌豆在前面对峙）
+   出场动画与寒冰射手一致：使用 snowpea-rise */
+.pvz-sunflower,.pvz-peashooter,.pvz-zombie{
+  position:fixed;bottom:14px;width:auto;height:auto;z-index:97;pointer-events:none;
+  user-select:none;-webkit-user-select:none;
+  animation:snowpea-rise .9s cubic-bezier(.2,.8,.25,1) both;
+}
+.pvz-sunflower{left:24px;width:92px}
+.pvz-peashooter{left:112px;width:104px;z-index:98}
+.pvz-zombie{right:24px;width:128px}
+@media (max-width:768px){
+  .pvz-sunflower{left:8px;bottom:8px;width:66px}
+  .pvz-peashooter{left:70px;bottom:8px;width:76px}
+  .pvz-zombie{right:8px;bottom:8px;width:96px}
+}
+
+/* =====================================================================
+   ⑮ 页面开场动画（加载时背景轻缩放、标题与内容从下往上浮现）
+   ===================================================================== */
+@keyframes page-intro-bg{from{opacity:.55;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes page-intro-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.intro-page #home .panel-bg,.intro-page #log .panel-bg{animation:page-intro-bg 1.3s cubic-bezier(.22,.8,.28,1) both}
+.intro-page #home .panel-title{animation:page-intro-up .75s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #home .panel-welcome{animation:page-intro-up .75s .12s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #home .panel-actions{animation:page-intro-up .75s .24s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #home .scroll-hint{animation:page-intro-up .75s .42s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .panel-title{animation:page-intro-up .75s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .panel-desc{animation:page-intro-up .75s .14s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .log-group{animation:page-intro-up .7s .26s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .log-group:nth-child(2){animation-delay:.34s}
+.intro-page #log .log-group:nth-child(3){animation-delay:.42s}
+.intro-page #log .log-group:nth-child(4){animation-delay:.5s}
 </style>
 </head>
-<body>
+<body class="intro-page">
 
 <!-- =======================【加载条】固定在页面最顶部 ======================= -->
 <div class="load-bar" id="loadBar"><i></i></div>
@@ -449,26 +484,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">MODAND</span>
       </a>
-      <span class="brand-badge" aria-current="page">更新日志</span>   <!-- 顶部 logo 文字最右侧的小长方形 -->
+      <span class="brand-badge" aria-current="page">日志</span>   <!-- 顶部 logo 文字最右侧的小长方形 -->
     </div>
   </div>
 
   <!-- 【导航栏】改链接 / 加栏目在这里：href 写区块的 id(如 #home) 或其他网址 -->
   <nav class="nav-bar" aria-label="主导航">
     <ul class="nav">
-      <li><a href="index.html#home">主页</a></li>
-      <li><a href="index.html#docs">文档与资源</a></li>
-      <li><a class="active" href="dock.html" aria-current="page">更新日志</a></li>
+      <li><a href="index.html#home"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>主页</a></li>
+      <li><a href="index.html#docs"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>下载</a></li>
+      <li><a class="active" href="dock.html" aria-current="page"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h10"/></svg>日志</a></li>
       <li class="has-sub">
         <!-- 多链接按钮：鼠标悬停自动下拉；触屏 / 键盘用点击展开 -->
         <button type="button" class="sub-trigger" aria-expanded="false" aria-haspopup="true">
-          其他链接&amp;友情链接
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>友情链接
           <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="sub-menu">
-          <li><a href="https://nicrozoft.org" style="--d:.04s">Nicrozoft网站</a></li>
-          <li><a href="https://winbetauser.github.io" style="--d:.08s">Winbetauser网站</a></li>
-          <li><a href="https://rffff0.github.io/" style="--d:.12s">IVBX server</a></li>
+          <li><a href="https://nicrozoft.org" style="--d:.04s"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>Nicrozoft网站</a></li>
+          <li><a href="https://winbetauser.github.io" style="--d:.08s"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>Winbetauser网站</a></li>
+          <li><a href="https://rffff0.github.io/" style="--d:.12s"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>IVBX server</a></li>
         </ul>
       </li>
     </ul>
@@ -630,7 +665,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
 <footer class="info-bar">
   <div class="contact">
     <span class="contact-t">联系我？</span>
-    <a class="contact-btn" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener">点击进入本人b站主页</a>
+    <a class="contact-btn" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener">本人b站主页</a>
   </div>
   <a class="compat-entry" href="classic/dock.html" title="进入兼容模式（IE6 兼容、无动效）">
     <span class="compat-q">不兼容？</span>
@@ -697,13 +732,26 @@ document.documentElement.classList.add('js');
 })();
 
 /* =====================================================================
-   脚本 ②：回到顶部按钮 —— 往下滚过半屏后出现，按下后直接回到顶部
+   脚本 ②：回到顶部按钮 —— 往下滚过半屏后出现；点击后从下往上柔和滚回顶部
    （更新日志页内容较长，这里使用浏览器原生滚动，不做逐屏锁定）
    ===================================================================== */
 (function(){
   var toTop=document.getElementById('toTop');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim=null;
   addEventListener('scroll',function(){toTop.classList.toggle('show',scrollY>innerHeight*0.5)},{passive:true});
-  toTop.addEventListener('click',function(){scrollTo(0,0)});
+  toTop.addEventListener('click',function(){
+    if(anim) cancelAnimationFrame(anim);
+    var from=scrollY;
+    if(reduced||from<2){scrollTo(0,0);return}
+    var dur=Math.min(950,Math.max(560,from*0.45)), t0=performance.now();
+    (function frame(now){
+      var t=Math.min(1,(now-t0)/dur);
+      var e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;      /* 先慢后快再慢，不生硬 */
+      scrollTo(0,from*(1-e));
+      if(t<1) anim=requestAnimationFrame(frame); else anim=null;
+    })(t0);
+  });
 })();
 
 /* =====================================================================
@@ -769,6 +817,7 @@ document.documentElement.classList.add('js');
      · 音效：assets/audio/egg.mp3（用户提供的音效文件）
      · 春节特色（除夕起共 7 天 = 除夕 + 后面 6 天）：触发彩蛋后天上飘下红包 🧧
      · 冰雪模式（每年 12 月 1 日～次年 2 月 4 日）：触发两次彩蛋后缓缓飘雪 + 底部积雪
+     · 其他时间段：触发两次彩蛋后出现向日葵 + 豌豆射手对峙僵尸的场景
        （只存在于当前页面，刷新后消失，不写入 localStorage / sessionStorage）
      · 兼容模式 compat.html 没有这段脚本，所以不支持这些彩蛋
    ===================================================================== */
@@ -777,7 +826,7 @@ document.documentElement.classList.add('js');
   var logo=brand?brand.querySelector('.brand-mark'):null;
   if(!brand||!logo) return;
   var count=0, playing=false;
-  var eggCount=0, snowOn=false;
+  var eggCount=0, snowOn=false, pvzOn=false;
   var audio=new Audio('assets/audio/egg.mp3');
   audio.preload='auto';
 
@@ -879,13 +928,29 @@ document.documentElement.classList.add('js');
     document.body.appendChild(pea);
   }
 
+  /* ---------- 其他时间段：触发两次彩蛋 → 左边向日葵 + 豌豆射手，右边僵尸 ---------- */
+  function startPvz(){
+    if(pvzOn) return;
+    pvzOn=true;
+    function add(cls,src){
+      var img=document.createElement('img');
+      img.className=cls; img.src=src; img.alt=''; img.setAttribute('aria-hidden','true');
+      document.body.appendChild(img);
+    }
+    add('pvz-sunflower','assets/images/sunflower.gif');
+    add('pvz-peashooter','assets/images/peashooter.gif');
+    add('pvz-zombie','assets/images/zombie.gif');
+  }
+
   /* ---------- 每次触发彩蛋后检查节日 ---------- */
   function holidayAfterEgg(){
     var s=season();
+    eggCount++;
     if(s.spring) startHongbao();
     if(s.winter){
-      eggCount++;
       if(eggCount>=2) startSnow();
+    }else if(!s.spring){
+      if(eggCount>=2) startPvz();       /* 其他时间段：触发两次出现植物大战僵尸场景 */
     }
   }
 

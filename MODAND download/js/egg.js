@@ -4,6 +4,7 @@
      · 音效：assets/audio/egg.mp3（用户提供的音效文件）
      · 春节特色（除夕起共 7 天 = 除夕 + 后面 6 天）：触发彩蛋后天上飘下红包 🧧
      · 冰雪模式（每年 12 月 1 日～次年 2 月 4 日）：触发两次彩蛋后缓缓飘雪 + 底部积雪
+     · 其他时间段：触发两次彩蛋后出现向日葵 + 豌豆射手对峙僵尸的场景
        （只存在于当前页面，刷新后消失，不写入 localStorage / sessionStorage）
      · 兼容模式 compat.html 没有这段脚本，所以不支持这些彩蛋
    ===================================================================== */
@@ -12,7 +13,7 @@
   var logo=brand?brand.querySelector('.brand-mark'):null;
   if(!brand||!logo) return;
   var count=0, playing=false;
-  var eggCount=0, snowOn=false;
+  var eggCount=0, snowOn=false, pvzOn=false;
   var self=document.currentScript||(function(){var s=document.getElementsByTagName('script');return s[s.length-1];})();
   var scriptSrc=self?self.src:'';
   var audio=new Audio(new URL('../../assets/audio/egg.mp3', scriptSrc).href);
@@ -117,13 +118,29 @@
     document.body.appendChild(pea);
   }
 
+  /* ---------- 其他时间段：触发两次彩蛋 → 左边向日葵 + 豌豆射手，右边僵尸 ---------- */
+  function startPvz(){
+    if(pvzOn) return;
+    pvzOn=true;
+    function add(cls,url){
+      var img=document.createElement('img');
+      img.className=cls; img.src=url; img.alt=''; img.setAttribute('aria-hidden','true');
+      document.body.appendChild(img);
+    }
+    add('pvz-sunflower',new URL('../../assets/images/sunflower.gif',scriptSrc).href);
+    add('pvz-peashooter',new URL('../../assets/images/peashooter.gif',scriptSrc).href);
+    add('pvz-zombie',new URL('../../assets/images/zombie.gif',scriptSrc).href);
+  }
+
   /* ---------- 每次触发彩蛋后检查节日 ---------- */
   function holidayAfterEgg(){
     var s=season();
+    eggCount++;
     if(s.spring) startHongbao();
     if(s.winter){
-      eggCount++;
       if(eggCount>=2) startSnow();
+    }else if(!s.spring){
+      if(eggCount>=2) startPvz();       /* 其他时间段：触发两次出现植物大战僵尸场景 */
     }
   }
 

@@ -145,6 +145,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
   color:var(--bar-text)!important;font:inherit;font-weight:400;font-size:15px;position:relative;white-space:nowrap;
   transition:background .3s ease;
 }
+.nav-ico{width:14px;height:14px;flex:none;display:block;opacity:.9}
+.sub-menu a .nav-ico{width:12px;height:12px;display:inline-block;vertical-align:-2px;margin-right:6px;opacity:.85}
 .nav>li>a::after,.sub-trigger::after{  /* 悬停时从中间向两边展开的下划线 */
   content:"";position:absolute;left:22px;right:22px;bottom:9px;height:2px;background:currentColor;
   transform:scaleX(0);transform-origin:center;transition:transform .4s cubic-bezier(.22,1,.36,1);
@@ -194,7 +196,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
 .panel-inner{position:relative;z-index:1;width:min(1040px,100%);margin:0 auto;padding:0 32px}
 .panel-title{font-size:clamp(28px,5vw,54px);line-height:1.2;margin-bottom:12px}                  /* 区块的大标题 */
 .panel-title em{font-style:normal;font-weight:300}                                             /* 大标题里的细体部分 */
-.panel-desc{max-width:560px;font-size:16px;margin-bottom:26px;opacity:.9}                        /* 区块的说明文字 */
+.panel-desc{max-width:560px;font-size:16px;margin-bottom:26px;opacity:.9}
+.panel-welcome{font-size:18px;font-weight:300;letter-spacing:.02em;opacity:.92;margin:-2px 0 22px}                        /* 区块的说明文字 */
 .panel-actions{display:flex;flex-wrap:wrap;gap:14px}                                           /* 按钮一排 */
 .btn{display:inline-block;padding:10px 26px;border:1px solid currentColor;font-weight:400;font-size:14px;color:#fff;transition:border-color .2s ease}
 .btn:hover{border-width:2px;padding:9px 25px;background:transparent;color:#fff}   /* 悬停时只加粗边框，不变白底 */
@@ -278,10 +281,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
    ===================================================================== */
 .tile-wrap{--cell:min(calc((100vw - 114px)/6),clamp(44px,calc((100vh - var(--headH) - 290px)/4),106px));--gap:10px;margin-top:22px}
 .tile-group-label{font-size:12px;font-weight:500;margin:0 0 8px 6px;opacity:.9}   /* 组名，Win8 开始屏幕每组上方的小标题 */
-.tile-grid{display:grid;grid-template-columns:repeat(6,var(--cell));grid-auto-rows:var(--cell);gap:var(--gap);width:max-content}
+.tile-grid{display:grid;grid-template-columns:repeat(6,var(--cell));grid-auto-rows:var(--cell);grid-auto-flow:dense;gap:var(--gap);width:max-content}
+/* 磁贴尺寸：小磁贴默认 1x1；中磁贴 .sz-2x2；宽磁贴 .sz-6x2。位置由 DOM 顺序自动排列，拖动可换位 */
+.tile.sz-2x2{grid-column:span 2;grid-row:span 2}
+.tile.sz-6x2{grid-column:span 6;grid-row:span 2}
 
 /* 入场：磁贴从下方升起并淡入，按列依次出现(左边的先出现)，同前 Windows 8 开始屏幕 */
-.tile{position:relative;overflow:hidden;background:var(--c);color:#fff;perspective:800px;touch-action:manipulation}
+.tile{position:relative;overflow:hidden;background:var(--c);color:#fff;perspective:800px;touch-action:manipulation;cursor:grab;user-select:none;-webkit-user-select:none}
+.tile.dragging{opacity:.25;cursor:grabbing}
+.tile.dragging .tile-tilt{transition:none}
+.tile.drag-target{outline:2px solid rgba(255,255,255,.9);outline-offset:-2px}
 .js .tile{opacity:0}   /* 脚本未运行时也保证磁贴可见 */
 .tile-grid.enter .tile{animation:tile-in .55s cubic-bezier(.1,.9,.2,1) both;animation-delay:calc(var(--col,0)*100ms + var(--row,0)*35ms)}
 @keyframes tile-in{from{opacity:0;transform:translateY(150px)}to{opacity:1;transform:none}}
@@ -299,6 +308,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
 .tile.fx-peek .face-txt{justify-content:flex-start}
 .tile.fx-peek.show-back .tile-face.front{transform:translateY(-30%)}
 .tile.fx-peek.show-back .tile-face.back{transform:translateY(70%)}
+/* fx-top：新内容从顶部探出一行字（大 Logo 磁贴用） */
+.tile.fx-top .tile-face.back{
+  inset:0 0 auto 0;height:34%;transform:translateY(-100%);
+  align-items:center;justify-content:center;padding:8px 10px;font-size:12px;line-height:1.3;
+  text-align:center;white-space:nowrap;
+}
+.tile.fx-top.show-back .tile-face.front{transform:translateY(34%)}
+.tile.fx-top.show-back .tile-face.back{transform:translateY(0)}
 /* fx-flip：绕竖轴 3D 翻面(同 Win8"人脉"磁贴换照片的方式) */
 .tile.fx-flip .tile-face{transition-duration:.7s;transition-timing-function:cubic-bezier(.3,.1,.25,1)}
 .tile.fx-flip .tile-face.back{transform:rotateY(180deg)}
@@ -393,9 +410,42 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
 @media (max-width:768px){
   .snowpea{left:10px;bottom:8px;width:74px}
 }
+
+/* 非节假日期间触发两次 Logo 彩蛋：左边向日葵 + 豌豆射手，右边僵尸（豌豆在前面对峙）
+   出场动画与寒冰射手一致：使用 snowpea-rise */
+.pvz-sunflower,.pvz-peashooter,.pvz-zombie{
+  position:fixed;bottom:14px;width:auto;height:auto;z-index:97;pointer-events:none;
+  user-select:none;-webkit-user-select:none;
+  animation:snowpea-rise .9s cubic-bezier(.2,.8,.25,1) both;
+}
+.pvz-sunflower{left:24px;width:92px}
+.pvz-peashooter{left:112px;width:104px;z-index:98}
+.pvz-zombie{right:24px;width:128px}
+@media (max-width:768px){
+  .pvz-sunflower{left:8px;bottom:8px;width:66px}
+  .pvz-peashooter{left:70px;bottom:8px;width:76px}
+  .pvz-zombie{right:8px;bottom:8px;width:96px}
+}
+
+/* =====================================================================
+   ⑮ 页面开场动画（加载时背景轻缩放、标题与内容从下往上浮现）
+   ===================================================================== */
+@keyframes page-intro-bg{from{opacity:.55;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes page-intro-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.intro-page #home .panel-bg,.intro-page #log .panel-bg{animation:page-intro-bg 1.3s cubic-bezier(.22,.8,.28,1) both}
+.intro-page #home .panel-title{animation:page-intro-up .75s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #home .panel-welcome{animation:page-intro-up .75s .12s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #home .panel-actions{animation:page-intro-up .75s .24s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #home .scroll-hint{animation:page-intro-up .75s .42s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .panel-title{animation:page-intro-up .75s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .panel-desc{animation:page-intro-up .75s .14s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .log-group{animation:page-intro-up .7s .26s cubic-bezier(.16,1,.3,1) backwards}
+.intro-page #log .log-group:nth-child(2){animation-delay:.34s}
+.intro-page #log .log-group:nth-child(3){animation-delay:.42s}
+.intro-page #log .log-group:nth-child(4){animation-delay:.5s}
 </style>
 </head>
-<body>
+<body class="intro-page">
 
 <!-- =======================【加载条】固定在页面最顶部 ======================= -->
 <div class="load-bar" id="loadBar"><i></i></div>
@@ -413,19 +463,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
   <!-- 【导航栏】改链接 / 加栏目在这里：href 写区块的 id(如 #home) 或其他网址 -->
   <nav class="nav-bar" aria-label="主导航">
     <ul class="nav">
-      <li><a href="#home">主页</a></li>
-      <li><a href="#docs">文档与资源</a></li>
-      <li><a href="dock.html">更新日志</a></li>
+      <li><a href="#home"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>主页</a></li>
+      <li><a href="#docs"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>下载</a></li>
+      <li><a href="dock.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h10"/></svg>日志</a></li>
       <li class="has-sub">
         <!-- 多链接按钮：鼠标悬停自动下拉；触屏 / 键盘用点击展开 -->
         <button type="button" class="sub-trigger" aria-expanded="false" aria-haspopup="true">
-          其他链接&amp;友情链接
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>友情链接
           <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="sub-menu">
-          <li><a href="https://nicrozoft.org" style="--d:.04s">Nicrozoft网站</a></li>
-          <li><a href="https://winbetauser.github.io" style="--d:.08s">Winbetauser网站</a></li>
-          <li><a href="https://rffff0.github.io/" style="--d:.12s">IVBX server</a></li>
+          <li><a href="https://nicrozoft.org" style="--d:.04s"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>Nicrozoft网站</a></li>
+          <li><a href="https://winbetauser.github.io" style="--d:.08s"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>Winbetauser网站</a></li>
+          <li><a href="https://rffff0.github.io/" style="--d:.12s"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 00-7.07 0l-2 2A5 5 0 0012 20l1-1"/></svg>IVBX server</a></li>
         </ul>
       </li>
     </ul>
@@ -439,6 +489,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
     <div class="panel-bg" aria-hidden="true"></div>
     <div class="panel-inner">
       <h2 class="panel-title">静下心来，<em>用心享受</em></h2>
+      <p class="panel-welcome">欢迎来到Modand web</p>
       <div class="panel-actions"><a class="btn" href="MODAND%20download/index.html">进入下载页面</a></div>
     </div>
     <div class="scroll-hint">向下滚动
@@ -467,17 +518,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
       <h2 class="panel-title">努力做好每件事，<em>喜欢一切美好的东西</em></h2>
 
       <!-- 【磁贴】每块磁贴是一个 <a>，改文字/链接直接改；单个磁贴的颜色改它自己行内 style 里的 --c。
-           grid-area:起始行/起始列/结束行/结束列 (共 6 列 4 行)。例如 1/1/3/3 = 第1~2行、第1~2列的中磁贴。
-           class 里的 live = 自动切换正反面；fx-peek = 新内容探出一小块；fx-flip = 3D 翻面；都不写 = 不动。
+           磁贴尺寸：小磁贴 1x1（默认），中磁贴 .sz-2x2（2x2），宽磁贴 .sz-6x2（6x2）；
+           排列顺序自动紧凑(grid-auto-flow:dense)，按住任意磁贴拖到别的磁贴上就能换位置（跟 Windows 8 开始屏幕一样）。
+           class 里的 live = 自动切换正反面；fx-top = 3 秒后从顶部探出一行字；fx-flip = 3D 翻面；都不写 = 不动。
 
            ── 单个磁贴颜色速查（--c 就是对应那一块磁贴的底色）──
-           ① 中磁贴 2x2  MODAND logo ...... #7e3878（紫）
-           ② 小磁贴 1x1  文档与资源 ....... #2d89ef（蓝）
-           ③ 小磁贴 1x1  更新日志 ......... #00aba9（青）
-           ④ 小磁贴 1x1  B站主页 .......... #d80073（玫红）
-           ⑤ 小磁贴 1x1  友情链接 ......... #fa6800（橙）
-           ⑥ 中磁贴 2x2  图片磁贴(翻面) ... #7e3878（紫）
-           ⑦ 宽磁贴 6x2  文字磁贴(滑动) ... #00a300（绿）
+           ① 中磁贴 2x2  MODAND logo ...... #7e3878（紫红）
+           ② 小磁贴 1x1  文档与资源 ....... #6a3fb5（蓝紫）
+           ③ 小磁贴 1x1  更新日志 ......... #8e44ad（紫）
+           ④ 小磁贴 1x1  B站主页 .......... #9b4dca（亮紫）
+           ⑤ 小磁贴 1x1  友情链接 ......... #5e35b1（靛紫）
+           ⑥ 中磁贴 2x2  图片磁贴(翻面) ... #7c3aed（紫）
+           ⑦ 宽磁贴 6x2  文字磁贴(滑动) ... #6a1b9a（深紫）
 
            ── 放图片/图标的代码已经预留，两种用法 ──
            A. 小磁贴图标（居中显示、占磁贴 38%）：改 CSS :root 里的四个变量
@@ -490,26 +542,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
         <p class="tile-group-label">MODAND</p>
         <div class="tile-grid" id="tileGrid">
 
-          <!-- ① 中磁贴(2x2)：MODAND logo 磁贴；过一会儿底部会"探出"一行字(peek 动画)
-               单个磁贴颜色：--c:#7e3878（紫）  |  grid-area:1/1/3/3
-               图标使用路径：logo 图案来自 CSS :root 里的 --logo（与顶部 logo 同一个图） -->
-          <a class="tile live fx-peek" style="grid-area:1/1/3/3;--c:#7e3878" href="#home">
+          <!-- ① 中磁贴(2x2)：大展示 logo 磁贴；3 秒后从顶部探出一行字（不旋转）
+               单个磁贴颜色：--c:#7e3878（紫红）；图标：--logo（与顶部 logo 同图） -->
+          <a class="tile live fx-top sz-2x2" style="--c:#7e3878" href="#home">
             <span class="tile-tilt">
-              <span class="tile-face front face-logo"><span class="brand-mark"></span><b>MODAND studio</b></span>
-              <span class="tile-face back face-txt"><b>2023</b>改名为 MODAND</span>
+              <span class="tile-face front face-logo"><span class="brand-mark"></span><b>Modand studio</b></span>
+              <span class="tile-face back face-txt">2023年改为Modand（模数）</span>
             </span>
           </a>
 
-          <!-- 4 个小磁贴(1x1)：原来的内联 SVG 图标已撤下，现在只显示纯色；
-               每个小磁贴的图标图片路径统一在 CSS :root 的 --tile-icon-xxx 里改。 -->
-
           <!-- ② 小磁贴(1x1)：文档与资源
-               单个磁贴颜色：--c:#2d89ef（蓝）  |  grid-area:1/3/2/4
-               图标图片路径：--tile-icon-docs（默认 none；例：--tile-icon-docs:url("images/icon-docs.png")）
-               原 SVG 图标路径（已撤下，备用；viewBox 0 0 24 24，stroke-width 2）：
-                 纸张轮廓 M6 2h9l5 5v15H6z
-                 折角/文字 M15 2v5h5M9 12h7M9 16h7 -->
-          <a class="tile" style="grid-area:1/3/2/4;--c:#2d89ef" href="#docs" title="文档与资源">
+               单个磁贴颜色：--c:#6a3fb5（蓝紫）；图标路径：:root 的 --tile-icon-docs -->
+          <a class="tile" style="--c:#6a3fb5" href="#docs" title="下载">
             <span class="tile-tilt">
               <span class="tile-face front face-icon">
                 <span class="face-icon-img" style="background-image:var(--tile-icon-docs)"></span>
@@ -518,11 +562,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
           </a>
 
           <!-- ③ 小磁贴(1x1)：更新日志
-               单个磁贴颜色：--c:#00aba9（青）  |  grid-area:1/4/2/5
-               图标图片路径：--tile-icon-log（默认 none；例：--tile-icon-log:url("images/icon-log.png")）
-               原 SVG 图标路径（已撤下，备用；viewBox 0 0 24 24，stroke-width 2.4）：
-                 三条横线 M5 5h14M5 12h14M5 19h14 -->
-          <a class="tile" style="grid-area:1/4/2/5;--c:#00aba9" href="dock.html" title="更新日志">
+               单个磁贴颜色：--c:#8e44ad（紫）；图标路径：:root 的 --tile-icon-log -->
+          <a class="tile" style="--c:#8e44ad" href="dock.html" title="日志">
             <span class="tile-tilt">
               <span class="tile-face front face-icon">
                 <span class="face-icon-img" style="background-image:var(--tile-icon-log)"></span>
@@ -530,13 +571,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
             </span>
           </a>
 
+          <!-- ⑥ 中磁贴(2x2)：图片磁贴，两张图翻面切换
+               单个磁贴颜色：--c:#7c3aed（紫）；正面 --img-betta / 反面 --img-aurora -->
+          <a class="tile live fx-flip sz-2x2" style="--c:#7c3aed" href="MODAND%20download/index.html">
+            <span class="tile-tilt">
+              <span class="tile-face front face-img" style="background-image:var(--img-betta)"></span>
+              <span class="tile-face back face-img" style="background-image:var(--img-aurora)"></span>
+            </span>
+          </a>
+
           <!-- ④ 小磁贴(1x1)：B站主页
-               单个磁贴颜色：--c:#d80073（玫红）  |  grid-area:2/3/3/4
-               图标图片路径：--tile-icon-bili（默认 none；例：--tile-icon-bili:url("images/icon-bili.png")）
-               原 SVG 图标路径（已撤下，备用；viewBox 0 0 24 24）：
-                 电视轮廓 M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM3 3l4 4M21 3l-4 4（stroke-width 2）
-                 播放三角 M10 11v6l5-3z（fill:currentColor） -->
-          <a class="tile" style="grid-area:2/3/3/4;--c:#d80073" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener" title="B站主页">
+               单个磁贴颜色：--c:#9b4dca（亮紫）；图标路径：:root 的 --tile-icon-bili -->
+          <a class="tile" style="--c:#9b4dca" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener" title="B站主页">
             <span class="tile-tilt">
               <span class="tile-face front face-icon">
                 <span class="face-icon-img" style="background-image:var(--tile-icon-bili)"></span>
@@ -545,11 +591,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
           </a>
 
           <!-- ⑤ 小磁贴(1x1)：友情链接
-               单个磁贴颜色：--c:#fa6800（橙）  |  grid-area:2/4/3/5
-               图标图片路径：--tile-icon-link（默认 none；例：--tile-icon-link:url("images/icon-link.png")）
-               原 SVG 图标路径（已撤下，备用；viewBox 0 0 24 24，stroke-width 2）：
-                 链条 M10 14L20 4M10 14a3 3 0 000 6l3 3M10 14L7 11a3 3 0 010-6l3-3 -->
-          <a class="tile" style="grid-area:2/4/3/5;--c:#fa6800" href="https://nicrozoft.org" target="_blank" rel="noopener" title="友情链接">
+               单个磁贴颜色：--c:#5e35b1（靛紫）；图标路径：:root 的 --tile-icon-link -->
+          <a class="tile" style="--c:#5e35b1" href="https://nicrozoft.org" target="_blank" rel="noopener" title="友情链接">
             <span class="tile-tilt">
               <span class="tile-face front face-icon">
                 <span class="face-icon-img" style="background-image:var(--tile-icon-link)"></span>
@@ -557,27 +600,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
             </span>
           </a>
 
-          <!-- ⑥ 中磁贴(2x2)：图片磁贴，两张图 3D 翻面切换
-               单个磁贴颜色：--c:#7e3878（紫，图片加载前露出的底色）  |  grid-area:1/5/3/7
-               图片使用路径：正面 background-image:var(--img-betta)（文档与资源背景）；
-                             反面 background-image:var(--img-aurora)（主页背景）
-                             要换图：去 CSS :root 里改 --img-betta / --img-aurora 这两个变量。 -->
-          <a class="tile live fx-flip" style="grid-area:1/5/3/7;--c:#7e3878" href="MODAND%20download/index.html">
-            <span class="tile-tilt">
-              <span class="tile-face front face-img" style="background-image:var(--img-betta)"></span>
-              <span class="tile-face back face-img" style="background-image:var(--img-aurora)"></span>
-            </span>
-          </a>
-
-          <!-- ⑦ 宽磁贴(6x2)：文字上下滑动切换
-               单个磁贴颜色：--c:#00a300（绿）  |  grid-area:3/1/5/7 -->
-          <a class="tile live" style="grid-area:3/1/5/7;--c:#00a300" href="#about">
+          <!-- ⑦ 宽磁贴(6x2)：文字磁贴，上下滑动切换
+               单个磁贴颜色：--c:#6a1b9a（深紫） -->
+          <a class="tile live sz-6x2" style="--c:#6a1b9a" href="#about">
             <span class="tile-tilt">
               <span class="tile-face front face-txt big">努力做好每件事<br>喜欢一切美好的东西</span>
               <span class="tile-face back face-txt"><b>MODAND 的含义</b>制作产品得融合兼并，不出问题且稳定。<br>MODAND web 只是为了更方便整理并发布产品的非盈利网站。</span>
             </span>
           </a>
 
+        
         </div>
       </div>
     </div>
@@ -589,7 +621,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bar-text);outline-o
 <footer class="info-bar">
   <div class="contact">
     <span class="contact-t">联系我？</span>
-    <a class="contact-btn" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener">点击进入本人b站主页</a>
+    <a class="contact-btn" href="https://space.bilibili.com/3546609325443385?spm_id_from=333.40164.0.0" target="_blank" rel="noopener">本人b站主页</a>
   </div>
   <a class="compat-entry" href="classic/index.html" title="进入兼容模式（IE6 兼容、无动效）">
     <span class="compat-q">不兼容？</span>
@@ -765,17 +797,31 @@ document.documentElement.classList.add('js');
     history.replaceState(null,'',a.getAttribute('href'));
   });
 
-  /* 回到顶部按钮：往下滚过半屏后出现；按下后直接跳到顶部(不做滚动动画) */
+  /* 回到顶部按钮：往下滚过半屏后出现；点击后以柔和的缓动从下往上滚回顶部 */
   var toTop=document.getElementById('toTop');
   addEventListener('scroll',function(){toTop.classList.toggle('show',scrollY>innerHeight*0.5)},{passive:true});
-  toTop.addEventListener('click',function(){stop();clearTimeout(unlockTimer);locked=false;scrollTo(0,0)});
+  toTop.addEventListener('click',function(){
+    stop(); clearTimeout(unlockTimer); locked=true;
+    var from=scrollY;
+    if(reduced||from<2){scrollTo(0,0);unlockTimer=setTimeout(function(){locked=false},LOCK_MS);return}
+    var dur=Math.min(950,Math.max(560,from*0.45)), t0=performance.now();
+    (function frame(now){
+      var t=Math.min(1,(now-t0)/dur);
+      var e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;      /* 先慢后快再慢，不生硬 */
+      scrollTo(0,from*(1-e));
+      if(t<1){anim=requestAnimationFrame(frame);return}
+      anim=null; clearTimeout(unlockTimer);
+      unlockTimer=setTimeout(function(){locked=false},LOCK_MS);
+    })(t0);
+  });
 })();
 
 /* =====================================================================
    脚本 ③：Windows 8 风格磁贴
      · 入场：区块滚进视野时，磁贴从下方升起并按列先后出现(每次进入都会重播)
-     · 动态磁贴(live)：隔一段随机时间切换正/反面
-     · 倾斜：鼠标悬停时轻微倾斜；按下时朝按压点大幅倾斜，松开弹回
+     · 动态磁贴(live)：隔一段随机时间切换正/反面；大 Logo 磁贴第一次在 3 秒后出现
+     · 拖动：磁贴可以像 Windows 8 开始屏幕一样拖动，和同尺寸磁贴交换位置
+     · 点击的 3D 倾斜效果已取消
    ===================================================================== */
 (function(){
   var grid=document.getElementById('tileGrid'); if(!grid) return;
@@ -808,30 +854,89 @@ document.documentElement.classList.add('js');
       if(!document.hidden){back=!back;t.classList.toggle('show-back',back)}
       setTimeout(flip,back?4500+Math.random()*2000:5000+Math.random()*5000);   /* 停留时间(毫秒)，可改 */
     }
-    setTimeout(flip,1500+Math.random()*3000);
+    /* 大 Logo 磁贴(fx-top) 固定 3 秒后第一次切换，其余 live 磁贴随机错开 */
+    setTimeout(flip,t.classList.contains('fx-top')?3000:(1500+Math.random()*3000));
   });
 
-  /* ---- 3D 倾斜 ---- */
-  var MAX=15;                                             /* 按下时最大倾斜角度(度) */
+  /* ---- 拖动磁贴：和 Windows 8 开始屏幕一样，任意磁贴都能拖动换位置（所有磁贴一起平滑移动） ---- */
+  var dragState=null, suppressClick=false;
   tiles.forEach(function(t){
-    var inner=t.querySelector('.tile-tilt');
-    function point(e){
-      var r=t.getBoundingClientRect();
-      return {x:(e.clientX-r.left)/r.width-.5, y:(e.clientY-r.top)/r.height-.5};
-    }
-    function tilt(p,k){inner.style.transform='rotateX('+(-p.y*k)+'deg) rotateY('+(p.x*k)+'deg)'}
+    t.setAttribute('draggable','false');
+    t.addEventListener('dragstart',function(e){e.preventDefault()});
     t.addEventListener('pointerdown',function(e){
-      var p=point(e); t.classList.add('press'); inner.style.transitionDuration='.08s';
-      inner.style.transform='rotateX('+(-p.y*2*MAX)+'deg) rotateY('+(p.x*2*MAX)+'deg) scale(.97)';
-    });
-    function release(){t.classList.remove('press');inner.style.transitionDuration='';inner.style.transform=''}
-    t.addEventListener('pointerup',release);
-    t.addEventListener('pointercancel',release);
-    t.addEventListener('pointerleave',release);
-    t.addEventListener('pointermove',function(e){       /* 鼠标悬停：跟着指针轻微倾斜(最大5度) */
-      if(e.pointerType==='mouse'&&!t.classList.contains('press')) tilt(point(e),10);
+      if(e.button!==undefined && e.button!==0) return;
+      var r=t.getBoundingClientRect();
+      dragState={tile:t,startX:e.clientX,startY:e.clientY,offX:e.clientX-r.left,offY:e.clientY-r.top,w:r.width,h:r.height,moved:false,ghost:null,target:null};
     });
   });
+  document.addEventListener('pointermove',function(e){
+    if(!dragState) return;
+    var st=dragState, dx=e.clientX-st.startX, dy=e.clientY-st.startY;
+    if(!st.moved){
+      if(dx*dx+dy*dy<49) return;                        /* 移动超过 7 像素才算拖动，否则仍当点击 */
+      st.moved=true; suppressClick=true;
+      st.tile.classList.add('dragging');
+      var cs=getComputedStyle(st.tile);
+      var g=document.createElement('div');
+      g.className='tile-drag-ghost';
+      g.innerHTML=st.tile.innerHTML;
+      var orig=st.tile.getAttribute('style')||'';
+      var vars=orig.split(';').filter(function(x){return /^\s*--/.test(x)}).join(';');
+      g.setAttribute('style','position:fixed;left:0;top:0;width:'+st.w+'px;height:'+st.h+'px;background:'+cs.backgroundColor+';'+vars+';z-index:9999;pointer-events:none;overflow:hidden;opacity:.9;box-shadow:0 18px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.55);');
+      document.body.appendChild(g);
+      st.ghost=g;
+    }
+    if(e.cancelable) e.preventDefault();
+    st.ghost.style.transform='translate('+(e.clientX-st.offX)+'px,'+(e.clientY-st.offY)+'px)';
+    var under=document.elementFromPoint(e.clientX,e.clientY);
+    var cand=under&&under.closest?under.closest('.tile'):null;
+    if(cand && (cand===st.tile || !grid.contains(cand))) cand=null;
+    if(st.target!==cand){
+      if(st.target) st.target.classList.remove('drag-target');
+      st.target=cand;
+      if(cand) cand.classList.add('drag-target');
+    }
+  });
+  document.addEventListener('pointerup',function(){
+    if(!dragState) return;
+    var st=dragState; dragState=null;
+    if(st.ghost && st.ghost.parentNode) st.ghost.parentNode.removeChild(st.ghost);
+    if(st.target) st.target.classList.remove('drag-target');
+    st.tile.classList.remove('dragging');
+    if(st.moved && st.target && st.target!==st.tile){
+      var a=st.tile, b=st.target;
+      var all=[].slice.call(grid.querySelectorAll('.tile'));
+      var before=[];
+      all.forEach(function(t){before.push({t:t, r:t.getBoundingClientRect()});});
+      /* 交换两块磁贴在 DOM 中的先后顺序，网格会自动重排所有磁贴 */
+      var aBeforeB=!!(a.compareDocumentPosition(b)&4);
+      if(aBeforeB) b.parentNode.insertBefore(a, b.nextSibling);
+      else b.parentNode.insertBefore(a, b);
+      void grid.offsetWidth;
+      if(!reduced && Element.prototype.animate){
+        before.forEach(function(o){
+          var r1=o.t.getBoundingClientRect();
+          var dx=o.r.left-r1.left, dy=o.r.top-r1.top;
+          if(Math.abs(dx)>1 || Math.abs(dy)>1){
+            o.t.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
+          }
+        });
+      }
+    }
+    setTimeout(function(){suppressClick=false;},0);
+  });
+  document.addEventListener('pointercancel',function(){
+    if(!dragState) return;
+    var st=dragState; dragState=null;
+    if(st.ghost && st.ghost.parentNode) st.ghost.parentNode.removeChild(st.ghost);
+    if(st.target) st.target.classList.remove('drag-target');
+    st.tile.classList.remove('dragging');
+    suppressClick=false;
+  });
+  /* 拖动结束后阻止触发磁贴链接的点击 */
+  grid.addEventListener('click',function(e){
+    if(suppressClick){e.preventDefault();e.stopPropagation();}
+  },true);
 })();
 
 /* =====================================================================
@@ -840,6 +945,7 @@ document.documentElement.classList.add('js');
      · 音效：assets/audio/egg.mp3（用户提供的音效文件）
      · 春节特色（除夕起共 7 天 = 除夕 + 后面 6 天）：触发彩蛋后天上飘下红包 🧧
      · 冰雪模式（每年 12 月 1 日～次年 2 月 4 日）：触发两次彩蛋后缓缓飘雪 + 底部积雪
+     · 其他时间段：触发两次彩蛋后出现向日葵 + 豌豆射手对峙僵尸的场景
        （只存在于当前页面，刷新后消失，不写入 localStorage / sessionStorage）
      · 兼容模式 compat.html 没有这段脚本，所以不支持这些彩蛋
    ===================================================================== */
@@ -848,7 +954,7 @@ document.documentElement.classList.add('js');
   var logo=brand?brand.querySelector('.brand-mark'):null;
   if(!brand||!logo) return;
   var count=0, playing=false;
-  var eggCount=0, snowOn=false;
+  var eggCount=0, snowOn=false, pvzOn=false;
   var audio=new Audio('assets/audio/egg.mp3');
   audio.preload='auto';
 
@@ -950,13 +1056,29 @@ document.documentElement.classList.add('js');
     document.body.appendChild(pea);
   }
 
+  /* ---------- 其他时间段：触发两次彩蛋 → 左边向日葵 + 豌豆射手，右边僵尸 ---------- */
+  function startPvz(){
+    if(pvzOn) return;
+    pvzOn=true;
+    function add(cls,src){
+      var img=document.createElement('img');
+      img.className=cls; img.src=src; img.alt=''; img.setAttribute('aria-hidden','true');
+      document.body.appendChild(img);
+    }
+    add('pvz-sunflower','assets/images/sunflower.gif');
+    add('pvz-peashooter','assets/images/peashooter.gif');
+    add('pvz-zombie','assets/images/zombie.gif');
+  }
+
   /* ---------- 每次触发彩蛋后检查节日 ---------- */
   function holidayAfterEgg(){
     var s=season();
+    eggCount++;
     if(s.spring) startHongbao();
     if(s.winter){
-      eggCount++;
       if(eggCount>=2) startSnow();
+    }else if(!s.spring){
+      if(eggCount>=2) startPvz();       /* 其他时间段：触发两次出现植物大战僵尸场景 */
     }
   }
 
